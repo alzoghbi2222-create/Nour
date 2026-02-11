@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Mohamed & Nour ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ===== PASSWORD ===== */
+#lock{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.65);
+  z-index:10;
+}
+
+.lock-box{
+  background:rgba(255,255,255,.15);
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  width:320px;
+}
+
+.lock-box h2{
+  margin-bottom:15px;
+}
+
+.group{
+  margin:15px 0;
+}
+
+.group span{
+  display:block;
+  margin-bottom:8px;
+}
+
+.lock-box input{
+  width:90px;
+  padding:10px;
+  margin:5px;
+  border:none;
+  border-radius:12px;
+  text-align:center;
+  font-size:17px;
+}
+
+.lock-box button{
+  margin-top:20px;
+  padding:12px 35px;
+  border:none;
+  border-radius:25px;
+  background:#ff3d7f;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* ===== CONTENT ===== */
+#content{
+  display:none;
+  padding:40px 15px;
+  text-align:center;
+}
+
+h1{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+h3{
+  opacity:.9;
+  margin-bottom:25px;
+}
+
+.rotate-img{
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:25px auto;
+  animation:spin 18s linear infinite;
+  box-shadow:0 0 30px rgba(255,255,255,.8);
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+.section{
+  margin:35px auto;
+  max-width:750px;
+  background:rgba(255,255,255,.15);
+  padding:30px;
+  border-radius:30px;
+  animation:fadeUp 2s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.text{
+  font-size:20px;
+  line-height:2;
+}
+
+/* ===== MUSIC BUTTON ===== */
+.music-btn{
+  margin:30px auto;
+  display:inline-block;
+  padding:14px 40px;
+  border-radius:30px;
+  background:#fff;
+  color:#ff3d7f;
+  font-size:18px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* ===== HEARTS ===== */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:rgba(255,255,255,.6);
+  font-size:18px;
+  animation:float 10s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+footer{
+  margin-top:40px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+  <div class="lock-box">
+    <h2>محمد & نور 🤍</h2>
+
+    <div class="group">
+      <span>📅 أول يوم لينا سوا</span>
+      <input id="d1" type="number" placeholder="Day">
+      <input id="m1" type="number" placeholder="Month">
+    </div>
+
+    <div class="group">
+      <span>🎂 يوم ما اتولدت القمر</span>
+      <input id="d2" type="number" placeholder="Day">
+      <input id="m2" type="number" placeholder="Month">
+    </div>
+
+    <button onclick="check()">دخول</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+<h1>محمد ❤️ نور</h1>
+<h3>Mohamed & Nour</h3>
+
+<img src="photo.jpg" class="rotate-img">
+
+<div class="section">
+  <div class="text">
+نور…  
+مش بس اسم، ده إحساس  
+قربك راحة، وكلامك أمان  
+ووجودك في حياة محمد فرق كل حاجة 🤍  
+
+Nour…  
+You are the light that makes everything feel warmer,  
+the reason smiles come so easily.
+  </div>
+</div>
+
+<div class="section">
+  <div class="text">
+العلاقة الحلوة مش في الكلام الكتير  
+في الشعور اللي بيفضل ثابت  
+وفي اختيارنا لبعض كل يوم من جديد 💫  
+
+Love is choosing each other again and again,  
+without hesitation.
+  </div>
+</div>
+
+<div class="section">
+  <div class="text">
+محمد محظوظ بنور  
+ونور أمانة جميلة في قلب محمد  
+وربنا يديم الضحكة والراحة بينهم دايمًا 🤍  
+
+May your hearts always find home in each other.
+  </div>
+</div>
+
+<div class="music-btn" onclick="toggleMusic()">🎵 تشغيل / إيقاف الموسيقى</div>
+
+<footer>
+Made with love ✨
+</footer>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+let playing = false;
+let music = document.getElementById("music");
+
+function check(){
+  let d1 = document.getElementById("d1").value;
+  let m1 = document.getElementById("m1").value;
+  let d2 = document.getElementById("d2").value;
+  let m2 = document.getElementById("m2").value;
+
+  if(d1==4 && m1==7 && d2==1 && m2==1){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").style.display="block";
+    hearts();
+    music.play();
+    playing=true;
+  }else{
+    alert("في تاريخ غلط 🤍");
+  }
+}
+
+function toggleMusic(){
+  if(playing){
+    music.pause();
+  }else{
+    music.play();
+  }
+  playing=!playing;
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  },900);
+}
+</script>
+
+</body>
+</html>
